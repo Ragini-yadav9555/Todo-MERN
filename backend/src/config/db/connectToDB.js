@@ -10,5 +10,5 @@ async function connectToDb() {
     console.log("ERROR : ", err.message);
   }
 }
-connectToDb();
+
 export default connectToDb;

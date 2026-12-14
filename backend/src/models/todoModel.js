@@ -11,7 +11,7 @@ const todoSchema = new mongoose.Schema(
       enum: ["Pending", "In-Progress", "Completed"],
       default: "Pending",
     },
-    deadlind: {
+    deadline: {
       type: Date,
       required: true,
     },
