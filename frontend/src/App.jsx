@@ -1,7 +1,9 @@
+import Todo from "./component/Todo";
+
 function App() {
   return (
     <>
-      <h1>Todo App</h1>
+      <Todo />
     </>
   );
 }

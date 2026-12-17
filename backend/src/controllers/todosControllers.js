@@ -1,5 +1,6 @@
 import todoModel from "../models/todoModel.js";
 
+//Controller for Add Task into Todo
 async function addTask(req, res) {
   const { task, status, deadline } = req.body;
 
@@ -18,6 +19,7 @@ async function addTask(req, res) {
   });
 }
 
+// Controller for Get All Task From Todo
 async function getAllTask(req, res) {
   const allTasks = await todoModel.find();
 
@@ -28,6 +30,19 @@ async function getAllTask(req, res) {
   });
 }
 
+// Controller for Get a specific Task From the Todo
+async function getTask(req, res) {
+  const { id } = req.params;
+  const task = await todoModel.findById(id);
+
+  return res.send({
+    success: true,
+    message: "Task get Successfully...",
+    data: task,
+  });
+}
+
+// Controller for Update existing Task into Todo
 async function updateTask(req, res) {
   const { id } = req.params;
   const { task, status, deadline } = req.body;
@@ -45,6 +60,7 @@ async function updateTask(req, res) {
   });
 }
 
+// Controller for Delete specific Task from the Todo
 async function deleteTask(req, res) {
   const { id } = req.params;
 
@@ -57,4 +73,4 @@ async function deleteTask(req, res) {
   });
 }
 
-export { addTask, getAllTask, updateTask, deleteTask };
+export { addTask, getAllTask, getTask, updateTask, deleteTask };
